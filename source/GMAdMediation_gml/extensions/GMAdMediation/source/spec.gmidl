@@ -1,0 +1,87 @@
+[gml_api]
+module GMAdMediation;
+
+// The thin native layer of GMAdMediation: the AppLovin MAX SDK.
+//   Android: com.applovin:applovin-sdk 13.7.1 (Gradle, Maven Central)
+//   iOS:     AppLovinSDK 13.7.1 (CocoaPods)
+// These functions are private. Games call the public ones (ad_mediation_*) in the script GMAdMediation_functions. That
+// script holds everything that can be the same everywhere: argument checks, the state of each ad, the waits after a
+// failed load, the places on the screen, and the fake ads of Windows, macOS, Linux and HTML5.
+//
+// `ad` is a number the GML side gives (1, 2, 3...). Every function may be called in any order: a call that can't work
+// does nothing, or answers with a "..._failed" event. Sizes and places are in pixels of the screen.
+
+// The one callback: callback(kind : string, ad : number, json : string). ad is 0 for events of the whole SDK.
+//   started       {country, geography, tracking, test_mode}     started_failed {code, message}
+//   loaded        {the ad}                                       load_failed   {code, message, network_code, network_message}
+//   shown, clicked, hidden, revenue, expanded, collapsed, reloaded  {the ad}
+//   show_failed   {the ad, code, message, network_code, network_message}
+//   reward        {the ad, label, amount}
+//   screen {}     the size, the turn or the safe area of the screen changed
+//   background {} and foreground {away: seconds}     the app left the screen, came back (a full-screen ad is not "background")
+//   consent_form  {code, message, form_code, form_message}       code 0 = done
+// the ad: {format, unit, network, network_placement, placement, creative, width, height, revenue, precision, latency, dsp}
+[global, bind = typed_gml]
+function __ad_mediation_sdk_set_listener(callback : func) : unit;
+
+// config: {key, user_id, muted, verbose, plugin_version, test_devices : [], ad_units : [], extra : {name: value},
+// consent_flow : {enabled, privacy_url, terms_url, show_in_gdpr, pretend_europe}}
+[global, bind = typed_gml]
+function __ad_mediation_sdk_start(config : string) : unit;
+
+[global, bind = typed_gml]
+function __ad_mediation_sdk_is_started() : bool;
+
+[global, bind = typed_gml]
+function __ad_mediation_sdk_version() : string;
+
+// name: "muted", "verbose", "creative_debugger" ("1" / "0"), "user_id", "consent", "do_not_sell" ("1" / "0"), or "extra:<name>"
+[global, bind = typed_gml]
+function __ad_mediation_sdk_set(name : string, value : string) : unit;
+
+// {consent_set, consent, do_not_sell_set, do_not_sell, vendor : 1 / 0 / -1 (what the saved European answer says about AppLovin), has_form}
+[global, bind = typed_gml]
+function __ad_mediation_sdk_privacy() : string;
+
+// {width, height, density (pixels per dp or point), left, top, right, bottom (the unsafe edges), tablet}
+[global, bind = typed_gml]
+function __ad_mediation_sdk_screen() : string;
+
+// The height in pixels of an adaptive banner that is `width` pixels wide
+[global, bind = typed_gml]
+function __ad_mediation_sdk_adaptive_height(width : int32) : int32;
+
+// format: 1 banner, 2 MREC, 3 interstitial, 4 rewarded, 5 app open
+// adaptive: 0 no, 1 anchored, 2 inline. width, max_height: pixels, for adaptive ones. extra: {name: value}
+[global, bind = typed_gml]
+function __ad_mediation_sdk_create(ad : int32, format : int32, ad_unit : string, adaptive : int32, width : int32, max_height : int32, extra : string) : unit;
+
+[global, bind = typed_gml]
+function __ad_mediation_sdk_load(ad : int32) : unit;
+
+// 1 ready + 2 loading + 4 on the screen. Banners and MRECs: 0.
+[global, bind = typed_gml]
+function __ad_mediation_sdk_state(ad : int32) : int32;
+
+// Full-screen ads. Ends with one "hidden" or "show_failed" event.
+[global, bind = typed_gml]
+function __ad_mediation_sdk_show(ad : int32, placement : string, custom_data : string) : unit;
+
+// Banners and MRECs: the place, shown or not, and if it fetches new ads by itself
+[global, bind = typed_gml]
+function __ad_mediation_sdk_layout(ad : int32, left : int32, top : int32, width : int32, height : int32, shown : bool, refresh : bool) : unit;
+
+// Banners and MRECs. color: the background (GameMaker's colour), -1 = none
+[global, bind = typed_gml]
+function __ad_mediation_sdk_view_options(ad : int32, placement : string, custom_data : string, color : int32) : unit;
+
+[global, bind = typed_gml]
+function __ad_mediation_sdk_destroy(ad : int32) : unit;
+
+// The SDK's own test screen: which networks work, test ads. creative: the debugger of the ads shown last
+[global, bind = typed_gml]
+function __ad_mediation_sdk_show_debugger(creative : bool) : unit;
+
+// Shows the consent form again, for players who already answered (the SDK's own consent flow)
+[global, bind = typed_gml]
+function __ad_mediation_sdk_show_consent_form() : unit;

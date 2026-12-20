@@ -1,0 +1,9 @@
+# build trees and scratch
+**/source/out/
+_work/
+output/
+.DS_Store
+source/GMAdMediation_gml/extensions/GMAdMediation/source/third_party/adm_ios/
+# AppLovin's SDK: the game's build and tools/mac/fetch_adm_ios.sh download it
+source/GMAdMediation_gml/extensions/GMAdMediation/source/third_party/adm_ios/
+__pycache__/

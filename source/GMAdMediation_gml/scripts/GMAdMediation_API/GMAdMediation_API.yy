@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMAdMediation_API",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMAdMediation_API",
+  "parent":{"name":"GMAdMediation","path":"folders/GMAdMediation.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

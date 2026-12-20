@@ -1,0 +1,10 @@
+{
+  "timeout": 240000,
+  "pre": [],
+  "steps": [
+    {"until": "SHOT 1_banner", "timeout": 180000}, {"shot": "1_banner"},
+    {"until": "SHOT 3_rewarded", "timeout": 60000}, {"shot": "3_rewarded"},
+    {"until": "SHOT 6_game", "timeout": 60000}, {"shot": "6_game"},
+    {"until": "RESULT=", "timeout": 60000}, {"shot": "done"}
+  ]
+}

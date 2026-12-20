@@ -1,0 +1,21 @@
+GMAdMediation: software of others
+=================================
+
+1. AppLovin SDK (Android 13.7.1, iOS 13.7.1)
+   Copyright AppLovin Corporation. NOT part of this repository or package: AppLovin's licence agreement
+   (https://legal.applovin.com/eula/) does not allow to pass it on. The game's build downloads it: Gradle from Maven
+   Central, CocoaPods from AppLovin. Whoever builds the game needs an agreement with AppLovin.
+
+2. Adapters and libraries of other ad networks, and Google's User Messaging Platform
+   NOT part of this repository or package. The build downloads them only when an option of the extension is on.
+   Each has its own licence and terms.
+
+3. ExtensionCore and the generated code (extgen, YoYo Games)
+   The scripts and Java / C++ files that extgen writes. See the licence of extgen at github.com/YoYoGames.
+
+4. The list of SKAdNetwork IDs (tools/skadnetwork_ids.txt)
+   Public identifiers of ad networks, published by AppLovin for this use
+   (https://skadnetwork-ids.applovin.com/v1/skadnetworkids.json, 2026-12-19).
+
+"AppLovin", "MAX", "AdMob", "Google", "Meta", "Unity" and the other names belong to their owners. They are used only to say
+what this extension works with. None of them made or endorses GMAdMediation.
