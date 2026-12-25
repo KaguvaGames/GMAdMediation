@@ -1,6 +1,6 @@
 # Builds the GMAdMediation demo with Igor and runs its autotest (GMADM_AUTOTEST=1). Must run in the desktop session
 # (see adm_task.ps1). Usage: adm_run.ps1 -Root <repo folder> -Work <scratch folder>
-param([string]$Root = (Resolve-Path "$PSScriptRoot\..\..").Path, [string]$Work = 'C:\lxt\adm\work')
+param([string]$Root = (Resolve-Path "$PSScriptRoot\..\..").Path, [string]$Work = "$(if ($env:GM_WIN_WORK) { $env:GM_WIN_WORK } else { 'C:\gmwork' })\adm\work")
 $ErrorActionPreference = 'Continue'
 $proj = "$Root\source\GMAdMediation_gml\GMAdMediation.yyp"
 $out = "$Work\out"

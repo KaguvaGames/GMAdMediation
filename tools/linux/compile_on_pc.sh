@@ -1,7 +1,8 @@
 #!/bin/bash
 # Runs on the Windows PC, started by run_linux.sh: GameMaker's asset compiler for Linux, packed with the runner into lx.tar
+# Takes the Linux work folder from run_linux.sh; linux_runner.zip must already be in the folder above it.
 set -e
-W=/c/lxt/adm/lin; GN=GMAdMediation; G=$W/src/${GN}_gml
+W=$(cygpath -u "${1:?usage: compile_on_pc.sh <work folder>\\adm\\lin}"); RUNNER_ZIP="$(dirname "$W")/linux_runner.zip"; GN=GMAdMediation; G=$W/src/${GN}_gml
 R='C:\ProgramData\GameMakerStudio2\Cache\runtimes\runtime-2024.14.4.268'
 U=$(cygpath -w "$(dirname "$(ls "$APPDATA"/GameMakerStudio2/*/licence.plist | head -1)")")
 mkdir -p $W/{c,o,pkg/assets}; export MSYS2_ARG_CONV_EXCL='*'
@@ -12,5 +13,5 @@ X="$(cygpath -u "$R")/bin/assetcompiler/windows/x64/GMAssetCompiler.exe"
 "$X" "${A[@]}" "/preprocess=$C" > $W/pre.log 2>&1 || { tail -30 $W/pre.log; exit 1; }
 "$X" "${A[@]}" /bt=exe /rt=vm /arch=64 > $W/compile.log 2>&1 || { grep -a -i error $W/compile.log | head -30; exit 1; }
 cp -r $W/o/. $W/pkg/assets/; [ -f $W/pkg/assets/$GN.unx ] && mv $W/pkg/assets/$GN.unx $W/pkg/assets/game.unx
-unzip -q -o /c/lxt/adm/linux_runner.zip -d $W/pkg; mv $W/pkg/runner $W/pkg/$GN
+unzip -q -o "$RUNNER_ZIP" -d $W/pkg; mv $W/pkg/runner $W/pkg/$GN
 tar -C $W/pkg -cf $W/lx.tar .; echo compiled
