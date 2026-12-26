@@ -23,6 +23,19 @@ ad_mediation_show(global.ad_gift, "gift", "", function(_result) { if (_result.re
 
 **[Guide](docs/GUIDE.md)**: setup, every kind of ad, consent, networks, every function, errors.
 
+## When to use it
+
+**A good choice for:**
+
+- Phone games that want several ad networks to compete for each ad through AppLovin MAX, with 17 more networks to turn on.
+- Trying the ad moments of your game on a computer or in a browser with fake ads, before you have an account.
+
+**Better with something else:**
+
+- Games that only use Google's ads: YoYo's GMEXT-AdMob is simpler, with one account and one SDK.
+- Web games: the ads there are fake ones for testing. Use the SDK of the site that hosts your game.
+- A release right now: nobody has seen a real ad with it yet, only failed loads with a made-up key.
+
 ## Platforms
 
 | Platform | What works |
