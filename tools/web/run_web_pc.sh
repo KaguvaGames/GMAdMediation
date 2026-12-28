@@ -3,12 +3,11 @@
 #     bash tools/web/run_web_pc.sh <output folder>
 WORK="${GM_WIN_WORK:-C:\\gmwork}"; WORK_FWD="${WORK//\\//}"   # work folder on the Windows PC (C:\gmwork unless GM_WIN_WORK is set)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; O="${1:-$ROOT/_work/web}"; PORT=$((20000 + RANDOM % 10000)); DP=$((PORT + 10000)); W="$WORK\\adm\\web"
-# build_html5.ps1 comes from a GameNetworkingSockets checkout beside this repo ($ROOT/../GameNetworkingSockets).
 PS="powershell -NoProfile -ExecutionPolicy Bypass"
 rm -rf "$O"; mkdir -p "$O"
 ssh windowspc "(if exist $W rmdir /s /q $W) & mkdir $W\\src" >/dev/null 2>&1
 tar cf - -C "$ROOT/source" --exclude=out --exclude=third_party --exclude='*.zip' GMAdMediation_gml | ssh windowspc "cd /d $W\\src && tar xmf -" 2>/dev/null
-scp -q "$ROOT/tools/windows/adm_edge.ps1" "$ROOT/tools/windows/adm_serve.ps1" "$ROOT/../GameNetworkingSockets/tools/html5_check/build_html5.ps1" windowspc:$WORK_FWD/adm/ 2>/dev/null
+scp -q "$ROOT/tools/windows/adm_edge.ps1" "$ROOT/tools/windows/adm_serve.ps1" "$ROOT/tools/web/build_html5.ps1" windowspc:$WORK_FWD/adm/ 2>/dev/null
 ssh windowspc "$PS -File $WORK\\adm\\build_html5.ps1 -Project $W\\src\\GMAdMediation_gml\\GMAdMediation.yyp -Out $W & mkdir $W\\site & cd /d $W\\site & tar xf ..\\out\\game.zip & dir /b" 2>/dev/null
 scp -q windowspc:$WORK_FWD/adm/web/build.log "$O/" 2>/dev/null
 ssh windowspc "$PS -File $WORK\\adm\\adm_serve.ps1 -Root $W\\site -Port $PORT" > "$O/serve.log" 2>/dev/null </dev/null &
