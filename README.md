@@ -128,5 +128,5 @@ after every second round, never while playing, and offers a rewarded ad for thre
 
 ## Support
 
-GMAdMediation is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMAdMediation is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.

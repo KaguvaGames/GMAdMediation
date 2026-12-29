@@ -12,7 +12,7 @@
   ],
   "androidProps": true,
   "androidsourcedir": "",
-  "author": "Kaguva Games",
+  "author": "Kaguva",
   "classname": "GMAdMediation",
   "copyToTargets": 12,
   "description": "Ads from many networks for Android and iOS; works with AppLovin MAX. Not made or endorsed by AppLovin.",

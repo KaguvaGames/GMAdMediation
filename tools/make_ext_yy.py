@@ -111,7 +111,7 @@ d = {
     "$GMExtension": "", "%Name": N, "androidactivityinject": None, "androidclassname": N,
     "androidcodeinjection": android.replace("\n", "\r\n"), "androidinject": None, "androidmanifestinject": None,
     "androidPermissions": ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"], "androidProps": True,
-    "androidsourcedir": "", "author": "Kaguva Games", "classname": N, "copyToTargets": MOBILE,
+    "androidsourcedir": "", "author": "Kaguva", "classname": N, "copyToTargets": MOBILE,
     "description": "Ads from many networks for Android and iOS; works with AppLovin MAX. Not made or endorsed by AppLovin.",
     "exportToGame": True, "extensionVersion": "1.0.0",
     "files": [{"$GMExtensionFile": "v1", "%Name": "", "constants": [], "copyToTargets": MOBILE, "filename": N + ".ext", "final": "",
